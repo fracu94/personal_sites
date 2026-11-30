@@ -1,0 +1,92 @@
+﻿---
+import { pathTo } from '../config';
+
+const rings = Array.from({ length: 10 }, (_, index) => index * 18);
+---
+
+<div class="orbital-logo" aria-hidden="true">
+  <div class="orbit-world">
+    {rings.map(angle => <span class="meridian" style={`--angle:${angle}deg`}></span>)}
+    <span class="orbit orbit-one"></span>
+    <span class="orbit orbit-two"></span>
+  </div>
+  <div class="logo">
+    {[4, 3, 2, 1, 0].map(layer => (
+      <img src={pathTo('brand/monogram-color.svg')} alt="" style={`--layer:${layer}`} />
+    ))}
+  </div>
+</div>
+
+<style>
+  .orbital-logo {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    perspective: 800px;
+    background: radial-gradient(circle, #165f9b53, transparent 65%);
+  }
+  .orbit-world, .logo {
+    grid-area: 1 / 1;
+    position: relative;
+    aspect-ratio: 1;
+    transform-style: preserve-3d;
+  }
+  .orbit-world {
+    width: min(78%, 390px);
+    animation: orbit-spin 24s linear infinite;
+  }
+  .meridian, .orbit {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+  }
+  .meridian {
+    border: 1px solid #50b8ff65;
+    transform: rotateY(var(--angle));
+  }
+  .orbit { inset: -10%; border: 1px solid #70d7ff9c; }
+  .orbit-one { transform: rotateX(63deg) rotateY(25deg); }
+  .orbit-two { transform: rotateX(-63deg) rotateY(25deg); }
+  .logo {
+    width: min(46%, 245px);
+    transform: rotateX(var(--pitch, -5deg)) rotateY(var(--yaw, -14deg));
+    transition: transform 160ms ease-out;
+  }
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: translateZ(calc(var(--layer) * -3px));
+    filter: brightness(.55);
+  }
+  img:first-child { filter: drop-shadow(0 0 20px #2786ff85); }
+  img:last-child { filter: drop-shadow(0 0 8px #2786ff70); }
+  @keyframes orbit-spin {
+    from { transform: rotateX(-18deg) rotateY(0deg); }
+    to { transform: rotateX(-18deg) rotateY(360deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .orbit-world { animation: none; transform: rotateX(-18deg) rotateY(20deg); }
+  }
+</style>
+
+<script>
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll<HTMLElement>('.orbital-logo').forEach(scene => {
+    const reset = () => {
+      scene.style.removeProperty('--pitch');
+      scene.style.removeProperty('--yaw');
+    };
+    scene.addEventListener('pointermove', event => {
+      if (motion.matches || event.pointerType === 'touch') return;
+      const bounds = scene.getBoundingClientRect();
+      scene.style.setProperty('--pitch', `${(0.5 - (event.clientY - bounds.top) / bounds.height) * 32}deg`);
+      scene.style.setProperty('--yaw', `${((event.clientX - bounds.left) / bounds.width - 0.5) * 42}deg`);
+    });
+    scene.addEventListener('pointerleave', reset);
+    motion.addEventListener('change', reset);
+  });
+</script>

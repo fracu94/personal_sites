@@ -28,12 +28,33 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Configure GitHub Pages
+        id: pages
         uses: actions/configure-pages@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build Astro
+        run: npm run build
+        env:
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+
+      - name: Prepare coming soon page
+        run: |
+          mkdir -p pages-output
+          cp dist/index.html dist/favicon.svg dist/CNAME pages-output/
+          cp -R dist/brand dist/_astro pages-output/
 
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: pages-output
 
       - name: Deploy to GitHub Pages
         id: deployment
