@@ -1,100 +1,53 @@
-﻿---
-import OrbitalLogo from '../components/OrbitalLogo.astro';
-import { identity, pathTo } from '../config';
 ---
-
-<!doctype html>
-<html lang="it">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={identity.name + ' · Sito in costruzione'} />
-    <meta name="theme-color" content="#07101f" />
-    <link rel="icon" href={pathTo('favicon.svg')} type="image/svg+xml" />
-    <title>{identity.name} | Sito in costruzione</title>
-  </head>
-  <body>
-    <main>
-      <h1>{identity.name}</h1>
-      <div class="scene">
-        <OrbitalLogo />
-      </div>
-      <footer class="panel">
-        <p>Sito in costruzione</p>
-        <p class="motto" lang="en">Designed to evolve</p>
-      </footer>
-    </main>
-  </body>
-</html>
-
-<style>
-  :global(html) {
-    color-scheme: dark;
-    background: #07101f;
-  }
-
-  :global(body) {
-    margin: 0;
-    color: #f3f7ff;
-    font-family: system-ui, sans-serif;
-    background: radial-gradient(ellipse at 50% 35%, #102c4d, transparent 70%);
-  }
-
-  main {
-    width: min(100% - 2rem, 58rem);
-    min-height: 100svh;
-    margin-inline: auto;
-    padding-block: clamp(2rem, 7vh, 5rem);
-    box-sizing: border-box;
-    display: grid;
-    align-content: center;
-    justify-items: center;
-    text-align: center;
-  }
-
-  h1 {
-    margin: 0;
-    font-size: clamp(2.4rem, 7vw, 6rem);
-    line-height: 1;
-    letter-spacing: -.06em;
-    text-wrap: balance;
-  }
-
-  .scene {
-    position: relative;
-    width: min(100%, 30rem);
-    aspect-ratio: 1.12;
-  }
-
-  .panel {
-    position: relative;
-    width: min(100%, 30rem);
-    box-sizing: border-box;
-    padding: 1.35rem 1rem 1.5rem;
-    border: 1px solid #34516e;
-    border-radius: 1rem;
-    background: linear-gradient(135deg, #132943, #0b182a);
-  }
-
-  .panel::before {
-    content: '';
-    position: absolute;
-    top: -1px;
-    left: 36%;
-    right: 36%;
-    height: 1px;
-    background: #66cdff;
-    box-shadow: 0 0 12px #66cdff90;
-  }
-
-  .panel p { margin: 0; }
-
-  .panel .motto {
-    margin-top: .5rem;
-    color: #8ed8ff;
-    font-size: .875rem;
-    font-weight: 650;
-    letter-spacing: .22em;
-    text-transform: uppercase;
-  }
-</style>
+import Personal from '../layouts/Personal.astro';
+import { identity, pathTo } from '../config';
+const telemia = 'https://www.telemia.it/da-africo-alla-camera-dei-deputati-il-giovane-ingegnere-francesco-custureri-in-audizione-sul-chips-act-2-0/';
+---
+<Personal>
+  <header>
+    <div class="emblem">
+      <div class="tile"><img src={pathTo('brand/monogram-color.svg')} alt="" /></div>
+    </div>
+    <h1>Francesco <span>Custureri</span></h1>
+    <p class="role">{identity.role.toUpperCase()}</p>
+    <div class="bio">
+      <p>{identity.intro}</p>
+      <p>{identity.bio}</p>
+    </div>
+  </header>
+  <div class="decks">
+    <a class="paper glass" href={pathTo('papers/sovranita-tecnologica.pdf')}
+       download="Francesco-Custureri-Sovranita-tecnologica-DYNAMES.pdf">
+      <span class="cover"><img src={pathTo('papers/dynames.webp')} alt="" /></span>
+      <span>
+        <span class="kicker">White paper · Dynames</span>
+        <strong>Sovranità tecnologica: la nuova frontiera della democrazia europea</strong>
+        <span class="action">Scarica il PDF
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 3v15M5 11l7 7 7-7M4 22h16" />
+          </svg>
+        </span>
+      </span>
+    </a>
+    <div class="press">
+      <a class="glass" href={pathTo('pa/')}>
+        <span>
+          <small>Competenze</small>
+          <strong>AI e trasformazione digitale nella PA</strong>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M3 12h17M13 5l7 7-7 7" />
+        </svg>
+      </a>
+      <a class="glass" href={telemia} target="_blank" rel="noopener noreferrer">
+        <span>
+          <small>Parlano di me · Telemia</small>
+          <strong>Da Africo Alla Camera dei deputati</strong>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M5 19 19 5M6 5h13v13" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</Personal>

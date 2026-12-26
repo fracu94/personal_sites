@@ -1,0 +1,124 @@
+---
+import Personal from '../layouts/Personal.astro';
+import { identity, pathTo } from '../config';
+const areas = [
+  {
+    label: 'Intelligenza artificiale', x: 50, y: 34,
+    text: 'Progetto assistenti che aiutano gli operatori allo sportello. Per una domanda sul contributo affitto, l’assistente può preparare una risposta, indicare il punto del bando da verificare e segnalare quando le informazioni non bastano.'
+  },
+  {
+    label: 'Automazione dei processi', x: 20, y: 40,
+    text: 'Parto dai passaggi che rallentano una pratica. Per esempio, un sistema può riconoscere gli allegati ricevuti, evidenziare quelli mancanti e preparare una richiesta di integrazione che il funzionario verifica prima dell’invio.'
+  },
+  {
+    label: 'Valorizzazione dei dati', x: 81, y: 41,
+    text: 'Analizzo i dati sulle richieste, i tempi di attesa e le scadenze. Un Comune potrebbe usare queste informazioni per prevedere i picchi di affluenza e organizzare meglio i turni agli sportelli.'
+  },
+  {
+    label: 'Gestione della conoscenza', x: 34, y: 62,
+    text: 'Organizzo la ricerca tra atti, circolari e regolamenti. Chi istruisce una pratica può porre una domanda in linguaggio naturale, confrontare le versioni di un documento e aprire il passaggio da cui proviene la risposta.'
+  },
+  {
+    label: 'Cybersecurity e AI', x: 67, y: 64,
+    text: 'Sviluppo modelli per individuare anomalie nei dati. Un’applicazione è l’analisi degli accessi ai servizi digitali, per segnalare comportamenti insoliti e aiutare il personale di sicurezza a stabilire quali eventi verificare per primi.'
+  }
+];
+---
+<Personal civic title="AI e trasformazione digitale nella PA | Francesco Custureri"
+    description="Cinque esempi di come posso applicare l’intelligenza artificiale ai servizi della Pubblica Amministrazione, dallo sportello alla sicurezza digitale.">
+  <header>
+    <p class="kicker">{identity.name} · Competenze</p>
+    <h1>AI e trasformazione digitale <span>nella PA</span></h1>
+    <p class="lead">
+      Come può un Comune ridurre i tempi di una pratica senza perdere il rapporto con i cittadini?
+      Ecco cinque modi in cui posso aiutare la Pubblica Amministrazione a ripensare i servizi con l’AI.
+    </p>
+  </header>
+  <div class="explore">
+    <div class="model" role="group" aria-label="Seleziona un edificio per esplorare una competenza">
+      <img src={pathTo('brand/citta.webp')} width="1448" height="1086" alt="" />
+      {areas.map(({label,x,y}, i) => (
+        <button type="button" class="pin" hidden style={`left:${x}%;top:${y}%`}
+            aria-label={`Mostra ${label}`} aria-controls={`area-${i}`} title={label}>
+          {i+1}
+        </button>
+      ))}
+    </div>
+    <section aria-label="Cinque aree di intervento" class="areas">
+      {areas.map(({label,text}, i) => (
+        <details id={`area-${i}`} name="area" open={i===0}>
+          <summary><span aria-hidden="true">{i+1}</span>{label}</summary>
+          <p>{text}</p>
+        </details>
+      ))}
+    </section>
+  </div>
+  <footer>
+    <p>Quale servizio vorresti migliorare nel tuo ente?</p>
+    <a class="glass" href={identity.linkedin} target="_blank" rel="noopener noreferrer">Parliamone su LinkedIn ↗</a>
+  </footer>
+</Personal>
+<script>
+  const pins = document.querySelectorAll<HTMLButtonElement>('.pin');
+  const sections = document.querySelectorAll<HTMLDetailsElement>('.areas details');
+  function syncSelection() {
+    pins.forEach((pin, i) => pin.setAttribute('aria-expanded', String(sections[i].open)));
+  }
+  pins.forEach((pin, i) => {
+    pin.hidden = false;
+    pin.addEventListener('click', () => {
+      const area = sections[i];
+      area.open = true;
+      area.querySelector('summary')?.focus({ preventScroll: true });
+      const rect = area.getBoundingClientRect();
+      if (rect.bottom > innerHeight || rect.top < 0) area.scrollIntoView({ block: 'center' });
+    });
+    sections[i].addEventListener('toggle', syncSelection);
+  });
+  syncSelection();
+</script>
+<style>
+  header { max-width: 990px; margin: auto }
+  .kicker, h1 span { color: var(--aqua) }
+  h1 { font-size: clamp(42px,4.35vw,68px); margin: 18px auto; text-wrap: balance; line-height: 1.06 }
+  h1 span { display: inline; white-space: nowrap }
+  .lead { max-width: 845px; margin: auto; font-size: clamp(17px,1.35vw,20px); color: #d3e6f9; text-wrap: balance }
+  .explore { display: grid; grid-template-columns: 1.15fr 1fr; gap: 4%; align-items: center; margin: 32px 0 }
+  .model { position: relative; width:100%; align-self:center }
+  .model img { display:block; width:100%; height:auto; mix-blend-mode:screen; mask-image:radial-gradient(ellipse 50% 50% at 50% 50%, black 90%,transparent 100%) }
+  .pin, summary span {
+    display:grid;place-items:center;flex:none;border:1px solid #5cccf1a8;
+    font:600 16px/1 'Segoe UI',sans-serif;color:var(--aqua);border-radius:50%;
+    background:#03172f;width:34px;height:34px;
+  }
+  .pin {
+    position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;
+    box-shadow:0 0 0 5px #00264580,0 0 22px #007bff;transition:scale .16s;
+  }
+  .pin:is(:hover,:focus-visible,[aria-expanded=true]), details[open] summary span {
+    color:#011725;background:var(--aqua);box-shadow:0 0 20px #028dffc4;border-color:#def9ff
+  }
+  .pin:hover { box-shadow: 0 0 0 5px #54ebff5c,0 0 24px #00bfff }
+  .areas {display:grid;gap:12px}
+  details { border:1px solid #286392;border-radius:16px;background:linear-gradient(145deg,#09335aeb,#05172df5);box-shadow:inset 0 1px 3px #ffffff25,0 3px 0 #092344 }
+  details[open] { border-color:#64dcff;box-shadow:inset 0 0 15px #108ceb4f,0 4px 0 #093967 }
+  summary { display:flex;gap:15px;align-items:center;font-size:clamp(17px,1.35vw,21px);line-height:1.2;font-weight:650;cursor:pointer;list-style:none;padding:14px 18px }
+  summary::-webkit-details-marker { display:none }
+  summary::after { content:'+';font-size:23px;margin-left:auto;color:var(--aqua);font-weight:400 }
+  details[open] summary::after { content:'−' }
+  summary:focus-visible { outline:2px solid white;outline-offset:3px;border-radius:14px }
+  summary:hover { color:var(--aqua) }
+  details p { margin:0;padding:0 24px 20px 67px;color:#d4e4f7;line-height:1.55 }
+  footer { display:flex;align-items:center;justify-content:center;gap:22px;text-align:center;font-size:18px }
+  footer a {padding:12px 19px;font-weight:650;font-size:16px;color:var(--aqua)}
+  @media(max-width:900px) {
+    .explore {grid-template-columns:1fr;gap:14px;margin:18px auto 28px}
+    .model {max-width:460px;margin:auto}
+    footer { flex-direction:column;gap:12px }
+    footer p { margin:0;text-wrap:balance }
+    .kicker {margin-top:16px}
+    summary {padding:13px;gap:10px}
+    details p {padding:0 16px 18px}
+    h1 {font-size:clamp(34px,8.5vw,47px)}
+  }
+</style>

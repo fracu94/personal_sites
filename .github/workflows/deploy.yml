@@ -1,5 +1,5 @@
 
-name: Deploy Coming Soon
+name: Deploy personal site
 
 on:
   push:
@@ -45,16 +45,16 @@ jobs:
           SITE_URL: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
 
-      - name: Prepare coming soon page
+      - name: Verify published pages and white paper
         run: |
-          mkdir -p pages-output
-          cp dist/index.html dist/favicon.svg dist/CNAME pages-output/
-          cp -R dist/brand dist/_astro pages-output/
+          test -s dist/index.html
+          test -s dist/pa/index.html
+          test -s dist/papers/sovranita-tecnologica.pdf
 
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: pages-output
+          path: dist
 
       - name: Deploy to GitHub Pages
         id: deployment

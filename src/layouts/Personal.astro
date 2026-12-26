@@ -1,0 +1,51 @@
+---
+import { identity, pathTo } from '../config';
+import '../styles/personal.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  civic?: boolean;
+}
+const {
+  title = identity.name + ' | ' + identity.role,
+  description = identity.tagline,
+  civic = false
+} = Astro.props;
+---
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#030c19" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href={pathTo('favicon.svg')} type="image/svg+xml" />
+    <title>{title}</title>
+  </head>
+  <body class:list={{civic}}>
+    <canvas id="top" aria-hidden="true"></canvas>
+    <canvas id="bottom" aria-hidden="true"></canvas>
+    {civic && (
+      <a class="back" href={pathTo('')} aria-label="Torna alla pagina di Francesco Custureri">
+        <img src={pathTo('brand/monogram-color.svg')} alt="" width="44" height="40" />
+        <span>← Home</span>
+      </a>
+    )}
+    <nav aria-label="Collegamenti e animazioni">
+      <a href={identity.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      <button id="motion" type="button" aria-label="Pausa animazioni" hidden>
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <path fill="currentColor" d="M3 2h3v12H3zM10 2h3v12h-3z" />
+        </svg>
+      </button>
+    </nav>
+    <main><slot /></main>
+    <script>
+      import '../scripts/effects.js';
+    </script>
+  </body>
+</html>
